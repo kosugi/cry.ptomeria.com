@@ -1,0 +1,9 @@
+name = "cry-ptomeria-com"
+compatibility_date = "2026-12-02"
+
+[assets]
+directory = "./public"
+
+[[routes]]
+pattern = "cry.ptomeria.com"
+custom_domain = true

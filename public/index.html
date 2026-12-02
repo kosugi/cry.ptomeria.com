@@ -1,174 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>(headspin)</title>
     <style>
-body {
-    color: #000;
-    background-color: #FFF;
-}
-#headspin {
-    display: block;
-    margin: 10% auto;
-}
+      body {
+        background: #fff;
+      }
+
+      #headspin, #headspin-fallback {
+        display: block;
+        margin: 10% auto;
+        max-width: 100%;
+        height: auto;
+      }
+
+      #headspin {
+        width: 400px;
+      }
+
+      #headspin[hidden], #headspin-fallback[hidden] {
+        display: none;
+      }
     </style>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js"></script>
-    <script>
-$(function() {
-
-    var canvas = document.getElementById('headspin');
-    var size = canvas.width = canvas.height = 400;
-    var w = size / 2;
-    var r = w * 0.5;
-    var pi = Math.PI;
-    var t = 0;
-    var bodyFillStyle;
-
-    var newAngle = function(t) {
-        return (t + 360) % 360;
-    }
-
-    var drawBody = function() {
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.transform(1, -0.05, 0, 0.3, -50, r);
-        ctx.fillStyle = '#CCC';
-        ctx.arc(0, 0, r, 0, pi * 2, false);
-        ctx.fill();
-        ctx.restore();
-
-        ctx.lineWidth = 6;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, pi * 2, false);
-        ctx.fillStyle = bodyFillStyle;
-        ctx.fill();
-        ctx.stroke();
-        ctx.clip();
-    }
-
-    var drawEye = function(t) {
-        if (0 < t && t <= 180) {
-            var sin = Math.sin(t * pi / 180);
-            var cos = Math.cos(t * pi / 180);
-            ctx.save();
-            ctx.fillStyle = '#321';
-            ctx.transform(sin, -cos * 0.6, 0, 1, r * cos, 35);
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.arc(0, 0, 10, 0, pi * 2, false);
-            ctx.stroke();
-            ctx.fill();
-            ctx.restore();
-        }
-    }
-
-    var drawMouth = function(t) {
-        if (0 < t && t <= 180) {
-            var sin = Math.sin(t * pi / 180);
-            var cos = Math.cos(t * pi / 180);
-            ctx.save();
-            ctx.transform(sin, -cos * 0.2, cos * 0.2, 1, 0.95 * r * cos, -30);
-            ctx.lineWidth = 10;
-            ctx.beginPath();
-            ctx.arc(0, 20, 60, -pi * 0.8, -pi * 0.2, false);
-            ctx.stroke();
-            ctx.restore();
-        }
-    }
-
-    var drawLeg = function(t) {
-        var sin = Math.sin(t * pi / 180);
-        var cos = Math.cos(t * pi / 180);
-        var x0 = cos * 45;
-        var x1 = cos * 100;
-
-        ctx.beginPath();
-        ctx.lineWidth = 20;
-        ctx.moveTo(x0, -r + 3);
-        ctx.lineTo(x1, -r - 40);
-        ctx.stroke();
-
-        ctx.save();
-        ctx.transform(1.5 + 0.5 * Math.abs(cos), 0, 0, 1, x1, -r - 40);
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.arc(0, 0, 15, 0, pi * 2, false);
-        ctx.stroke();
-        ctx.fill();
-        ctx.restore();
-    }
-
-    var drawHand = function(xOffset) {
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.arc(xOffset, 0, 15, 0, pi * 2, false);
-        ctx.stroke();
-        ctx.fill();
-    }
-
-    var drawArm = function(t) {
-        var sin = Math.sin(t * pi / 180);
-        var cos = Math.cos(t * pi / 180);
-        var x0 = cos * (r + 5);
-        var x1 = cos * (r + 60);
-
-        if (180 < t) drawHand(x1);
-
-        ctx.lineWidth = 20;
-        ctx.beginPath();
-        ctx.moveTo(x0, 0);
-        ctx.lineTo(x1 * 0.85, 0);
-        ctx.stroke();
-
-        if (t <= 180) drawHand(x1);
-    }
-
-    var drawBranch = function(t) {
-        ctx.fillStyle = '#FFD';
-        drawArm(t);
-        drawLeg(t);
-    }
-
-    var onEnterFrame = function() {
-
-        ctx.fillStyle = '#FFF';
-        ctx.fillRect(-w, -w, size, size);
-
-        var tl = newAngle(t + 90);
-        var tr = newAngle(t - 90);
-
-        if (180 < tl) drawBranch(tl);
-        if (180 < tr) drawBranch(tr);
-
-        ctx.save();
-        drawBody();
-        drawEye(newAngle(t + 20));
-        drawEye(newAngle(t - 20));
-        drawMouth(t);
-        ctx.restore();
-
-        if (tl <= 180) drawBranch(tl);
-        if (tr <= 180) drawBranch(tr);
-
-        t = newAngle(t + 5);
-    }
-
-    var ctx = canvas.getContext && canvas.getContext('2d');
-    if (ctx) {
-        ctx.translate(w, w);
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = '#321';
-        bodyFillStyle = ctx.createRadialGradient(r * 0.5, -r * 0.8, 1, 0, 0, r);
-        bodyFillStyle.addColorStop(0.0, '#FFE');
-        bodyFillStyle.addColorStop(0.5, '#FF3');
-        bodyFillStyle.addColorStop(1.0, '#FF3');
-        setInterval(onEnterFrame, 30);
-    }
-});
-    </script>
+    <script src="headspin.js" defer></script>
   </head>
   <body>
-      <canvas id="headspin"><img src="img/b0b0596acce9ffc1f2a27548aa642eaf.gif" /></canvas>
+    <canvas id="headspin" width="400" height="400" role="img"
+            aria-label="A yellow smiley doing a headspin" hidden></canvas>
+    <img id="headspin-fallback" src="img/b0b0596acce9ffc1f2a27548aa642eaf.gif"
+         alt="A yellow smiley doing a headspin">
   </body>
 </html>

@@ -252,7 +252,7 @@
       canvas.width = canvas.height = size;
     }
 
-    const angle = motion.matches ? 0 : 2 * Math.PI * ((now - start) % turnMs) / turnMs;
+    const angle = motion.matches ? 0 : -2 * Math.PI * ((now - start) % turnMs) / turnMs;
     gl.viewport(0, 0, size, size);
     gl.uniform1f(resolution, size);
     gl.uniform2f(rotation, Math.cos(angle), Math.sin(angle));
